@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sonali Kumari | AI, ML &amp; Frontend Developer Portfolio</title>
+  <meta name="description" content="Futuristic 3D portfolio of Sonali Kumari (@sonalijha13) — B.Tech CSE (AI) student building machine learning, Streamlit AI, data science, and modern web projects.">
+  <meta name="theme-color" content="#04060d">
+
+  <!-- Open Graph SEO -->
+  <meta property="og:title" content="Sonali Kumari | 3D Developer &amp; AI Portfolio">
+  <meta property="og:description" content="Explore machine learning projects, data storytelling, Streamlit AI apps, and responsive frontend experiences by Sonali Kumari.">
+  <meta property="og:type" content="website">
+
+  <!-- Fonts: Space Grotesk, Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Scroll Progress Indicator -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Ambient Aurora Background & Subtle Grid -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="aurora-orb orb-1"></div>
+    <div class="aurora-orb orb-2"></div>
+    <div class="aurora-orb orb-3"></div>
+  </div>
+  <div class="noise-grid" aria-hidden="true"></div>
+
+  <!-- Interactive Cursor & Halo -->
+  <div id="cursor-glow" aria-hidden="true"></div>
+  <div id="custom-cursor" aria-hidden="true">
+    <svg viewBox="0 0 32 32">
+      <circle class="outer" cx="16" cy="16" r="13" fill="rgba(139, 92, 246, 0.14)" stroke="#8b5cf6" stroke-width="2" />
+      <circle class="inner" cx="16" cy="16" r="3.5" fill="#22d3ee" />
+    </svg>
+  </div>
+
+  <!-- MODERN TRANSPARENT TOP NAVIGATION -->
+  <header class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#hero" class="brand-link" aria-label="Sonali Kumari Home">
+        <span class="brand-monogram">SK</span>
+        <span>Sonali Kumari</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a href="#hero" class="active">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#timeline">Journey</a></li>
+          <li><a href="#studies">Studies</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="assets/resume.pdf" download="Sonali_Kumari_Resume.pdf" class="nav-resume-btn">
+          <i class="fa-solid fa-file-arrow-down"></i> Resume
+        </a>
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Slide Drawer -->
+  <nav class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation">
+    <a href="#hero" class="active"><i class="fa-solid fa-house"></i> Home</a>
+    <a href="#about"><i class="fa-solid fa-user"></i> About</a>
+    <a href="#skills"><i class="fa-solid fa-microchip"></i> Skills</a>
+    <a href="#projects"><i class="fa-solid fa-layer-group"></i> Projects</a>
+    <a href="#timeline"><i class="fa-solid fa-timeline"></i> Journey</a>
+    <a href="#studies"><i class="fa-solid fa-book-open"></i> Studies</a>
+    <a href="#contact"><i class="fa-solid fa-envelope"></i> Contact</a>
+    <a href="assets/resume.pdf" download="Sonali_Kumari_Resume.pdf"><i class="fa-solid fa-file-arrow-down"></i> Download Resume</a>
+  </nav>
+
+  <main>
+
+    <!-- 2. INTERACTIVE 3D HERO SECTION -->
+    <section id="hero" class="hero">
+      <canvas id="hero-3d-canvas" aria-hidden="true"></canvas>
+      <div class="hero-vignette" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-badge gs-hero">
+            <span class="badge-pulse"></span> B.Tech CSE (AI) &bull; @sonalijha13
+          </div>
+
+          <h1 class="hero-headline gs-hero">
+            Hi, I'm <span class="gradient-text">Sonali Kumari</span>
+          </h1>
+
+          <div class="hero-role gs-hero">
+            I build as <span id="typed-article">a</span> <span class="typed-text">Frontend Developer</span>
+          </div>
+
+          <p class="hero-subtitle gs-hero">
+            &ldquo;I turn ideas into beautiful interfaces &mdash; one pixel at a time!&rdquo; Crafting machine learning apps, exploratory data analyses, and sleek responsive web experiences.
+          </p>
+
+          <div class="hero-ctas gs-hero">
+            <a href="#projects" class="btn btn-primary">
+              <i class="fa-solid fa-rocket"></i> Explore Projects
+            </a>
+            <a href="assets/resume.pdf" download="Sonali_Kumari_Resume.pdf" class="btn btn-ghost">
+              <i class="fa-solid fa-download"></i> Download CV
+            </a>
+          </div>
+
+          <div class="social-row gs-hero">
+            <a href="https://github.com/sonalijha13" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="GitHub profile" title="GitHub (@sonalijha13)"><i class="fa-brands fa-github"></i></a>
+            <a href="https://www.linkedin.com/in/sonali-kumari-4801b22b8/" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="LinkedIn profile" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="https://www.leetcode.com/sonalijha_13" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="LeetCode profile" title="LeetCode (@sonalijha_13)"><i class="fa-solid fa-code"></i></a>
+            <a href="https://auth.geeksforgeeks.org/user/sonali2mlqs" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="GeeksforGeeks profile" title="GeeksforGeeks"><i class="fa-solid fa-laptop-code"></i></a>
+            <a href="mailto:sonali2006jha@gmail.com" class="social-pill" aria-label="Send email" title="sonali2006jha@gmail.com"><i class="fa-solid fa-envelope"></i></a>
+          </div>
+        </div>
+
+        <div class="hero-visual-slot gs-hero">
+          <div class="hero-hud-card tilt-surface">
+            <div class="hero-hud-gif">
+              <img src="assets/hero_coding.gif" alt="Animated Python and Streamlit code editor preview">
+            </div>
+            <div class="hero-hud-meta">
+              <span><strong>sonali_ai.py</strong></span>
+              <span>3D WebGL &bull; Interactive</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <a href="#about" class="scroll-cue" aria-label="Scroll to About section">
+        <span class="scroll-mouse"><span class="scroll-wheel"></span></span>
+        <span>Scroll</span>
+      </a>
+    </section>
+
+    <!-- Live Marquee Band -->
+    <div class="ticker-band" aria-label="Core technologies marquee">
+      <div class="ticker-track">
+        <span class="ticker-item">B.Tech CSE (AI) <span class="ticker-sep"></span></span>
+        <span class="ticker-item">Python &amp; Streamlit <span class="ticker-sep"></span></span>
+        <span class="ticker-item">Machine Learning <span class="ticker-sep"></span></span>
+        <span class="ticker-item">Exploratory Data Analysis <span class="ticker-sep"></span></span>
+        <span class="ticker-item">HTML5 &bull; CSS3 &bull; JavaScript <span class="ticker-sep"></span></span>
+        <span class="ticker-item">TypeScript &amp; C++ <span class="ticker-sep"></span></span>
+        <span class="ticker-item">Figma &amp; Canva UI/UX <span class="ticker-sep"></span></span>
+        <span class="ticker-item">DSA &amp; Problem Solving <span class="ticker-sep"></span></span>
+        <!-- Duplicate track for seamless loop -->
+        <span class="ticker-item">B.Tech CSE (AI) <span class="ticker-sep"></span></span>
+        <span class="ticker-item">Python &amp; Streamlit <span class="ticker-sep"></span></span>
+        <span class="ticker-item">Machine Learning <span class="ticker-sep"></span></span>
+        <span class="ticker-item">Exploratory Data Analysis <span class="ticker-sep"></span></span>
+        <span class="ticker-item">HTML5 &bull; CSS3 &bull; JavaScript <span class="ticker-sep"></span></span>
+        <span class="ticker-item">TypeScript &amp; C++ <span class="ticker-sep"></span></span>
+        <span class="ticker-item">Figma &amp; Canva UI/UX <span class="ticker-sep"></span></span>
+        <span class="ticker-item">DSA &amp; Problem Solving <span class="ticker-sep"></span></span>
+      </div>
+    </div>
+
+    <!-- 4. ABOUT SECTION -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-header gs-reveal">
+          <span class="section-kicker"><i class="fa-solid fa-sparkles"></i> 01 &mdash; About Me</span>
+          <h2 class="section-title">Curious Mind, Builder at Heart.</h2>
+          <p class="section-desc">Merging AI &amp; data science foundations with expressive, human-centered frontend craft.</p>
+        </div>
+
+        <div class="about-grid">
+          <div class="profile-stage gs-reveal">
+            <div class="profile-3d-card tilt-surface">
+              <div class="profile-3d-inner">
+                <img src="assets/avatar.jpg" alt="Portrait of Sonali Kumari" loading="lazy">
+                <div class="profile-float-tag">
+                  <strong>Sonali Kumari</strong>
+                  <span>@sonalijha13</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-card about-panel gs-reveal">
+            <p class="about-bio">
+              I'm <strong>Sonali Kumari</strong>, a pursuing <strong>B.Tech CSE (AI)</strong> student passionate about coding and real-world project-based learning. From training classification and regression models in Python to deploying interactive Streamlit AI apps and crafting responsive interfaces with Figma and Canva, I focus on turning ideas into impactful software.
+            </p>
+
+            <div class="tabs-bar" role="tablist" aria-label="About details tabs">
+              <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="edu">Education</button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="exp">Highlights</button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="strengths">Strengths</button>
+            </div>
+
+            <div id="tab-edu" class="tab-pane active">
+              <ul class="info-list">
+                <li>
+                  <span class="item-title">B.Tech in CSE (Artificial Intelligence)</span>
+                  <span class="item-meta">Pursuing Undergraduate</span>
+                </li>
+                <li>
+                  <span class="item-title">Self-Driven Learning Track</span>
+                  <span class="item-meta">Python &bull; AI/ML &bull; Full-Stack</span>
+                </li>
+              </ul>
+            </div>
+
+            <div id="tab-exp" class="tab-pane">
+              <ul class="info-list">
+                <li>
+                  <span class="item-title">Titanic ML Classifier (84.36% LogReg)</span>
+                  <span class="item-meta">Dec 2026 &bull; Streamlit</span>
+                </li>
+                <li>
+                  <span class="item-title">Study Buddy AI Chat App (File Upload)</span>
+                  <span class="item-meta">Jun 2026 &bull; OpenAI</span>
+                </li>
+                <li>
+                  <span class="item-title">C++ Management Systems &amp; Web Basics</span>
+                  <span class="item-meta">2024 &ndash; 2025 &bull; GitHub</span>
+                </li>
+              </ul>
+            </div>
+
+            <div id="tab-strengths" class="tab-pane">
+              <ul class="info-list">
+                <li>
+                  <span class="item-title">Data Storytelling &amp; Visual EDA</span>
+                  <span class="item-meta">Pandas &bull; Seaborn</span>
+                </li>
+                <li>
+                  <span class="item-title">Responsive UI &amp; Visual Design</span>
+                  <span class="item-meta">Figma &bull; Canva &bull; CSS</span>
+                </li>
+                <li>
+                  <span class="item-title">Tech for Social Impact</span>
+                  <span class="item-meta">Practical Solutions</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Animated Metrics Row -->
+        <div class="stats-row" id="stats-row">
+          <div class="glass-card stat-card gs-reveal">
+            <div class="stat-value" data-count="13">13+</div>
+            <div class="stat-label">Public GitHub Repos</div>
+          </div>
+          <div class="glass-card stat-card gs-reveal">
+            <div class="stat-value" data-count="29">29+</div>
+            <div class="stat-label">Yearly Contributions</div>
+          </div>
+          <div class="glass-card stat-card gs-reveal">
+            <div class="stat-value" data-count="9">9+</div>
+            <div class="stat-label">Featured Projects</div>
+          </div>
+          <div class="glass-card stat-card gs-reveal">
+            <div class="stat-value" data-count="8">8</div>
+            <div class="stat-label">GitHub Followers</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SKILLS SECTION -->
+    <section id="skills" class="section">
+      <div class="container">
+        <div class="section-header gs-reveal">
+          <span class="section-kicker"><i class="fa-solid fa-layer-group"></i> 02 &mdash; Capabilities</span>
+          <h2 class="section-title">Technical Arsenal</h2>
+          <p class="section-desc">Languages, ML frameworks, databases, and creative design tools behind my work.</p>
+        </div>
+
+        <div class="skills-bento">
+          <!-- Featured AI & Data Science Row -->
+          <div class="glass-card skill-card span-full gs-reveal">
+            <div class="skill-featured-grid">
+              <div>
+                <div class="skill-head">
+                  <div class="skill-icon-box"><i class="fa-solid fa-brain"></i></div>
+                  <div>
+                    <h3 class="skill-title">Data Science, AI &amp; Machine Learning</h3>
+                    <div class="skill-sub">Primary focus &bull; real-world notebooks &amp; Streamlit apps</div>
+                  </div>
+                </div>
+                <div class="chip-list">
+                  <span class="chip"><i class="fa-brands fa-python"></i> Python</span>
+                  <span class="chip"><i class="fa-solid fa-table"></i> Pandas</span>
+                  <span class="chip"><i class="fa-solid fa-square-root-variable"></i> NumPy</span>
+                  <span class="chip"><i class="fa-solid fa-chart-line"></i> Scikit-learn</span>
+                  <span class="chip"><i class="fa-solid fa-chart-column"></i> Matplotlib</span>
+                  <span class="chip"><i class="fa-solid fa-chart-area"></i> Seaborn</span>
+                  <span class="chip"><i class="fa-solid fa-bolt"></i> Streamlit</span>
+                  <span class="chip"><i class="fa-solid fa-box-archive"></i> Joblib</span>
+                  <span class="chip"><i class="fa-solid fa-book"></i> Jupyter Notebook</span>
+                  <span class="chip"><i class="fa-solid fa-robot"></i> OpenAI API</span>
+                </div>
+              </div>
+              <div class="skill-gif-wrap">
+                <img src="assets/ai_neural.gif" alt="Animated neural network signal visualization" loading="lazy">
+              </div>
+            </div>
+          </div>
+
+          <!-- Frontend -->
+          <div class="glass-card skill-card gs-reveal">
+            <div class="skill-head">
+              <div class="skill-icon-box"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+              <div>
+                <h3 class="skill-title">Frontend</h3>
+                <div class="skill-sub">Interactive interfaces</div>
+              </div>
+            </div>
+            <div class="chip-list">
+              <span class="chip"><i class="fa-brands fa-html5"></i> HTML5</span>
+              <span class="chip"><i class="fa-brands fa-css3-alt"></i> CSS3</span>
+              <span class="chip"><i class="fa-brands fa-js"></i> JavaScript</span>
+              <span class="chip"><i class="fa-solid fa-code"></i> TypeScript</span>
+              <span class="chip"><i class="fa-solid fa-mobile-screen"></i> Responsive UI</span>
+            </div>
+          </div>
+
+          <!-- Backend & Databases -->
+          <div class="glass-card skill-card gs-reveal">
+            <div class="skill-head">
+              <div class="skill-icon-box"><i class="fa-solid fa-database"></i></div>
+              <div>
+                <h3 class="skill-title">Backend &amp; Data</h3>
+                <div class="skill-sub">Storage &amp; cloud basics</div>
+              </div>
+            </div>
+            <div class="chip-list">
+              <span class="chip"><i class="fa-solid fa-server"></i> MySQL</span>
+              <span class="chip"><i class="fa-solid fa-leaf"></i> MongoDB</span>
+              <span class="chip"><i class="fa-brands fa-aws"></i> AWS</span>
+              <span class="chip"><i class="fa-brands fa-linux"></i> Linux</span>
+              <span class="chip"><i class="fa-solid fa-key"></i> python-dotenv</span>
+            </div>
+          </div>
+
+          <!-- Languages & Tools -->
+          <div class="glass-card skill-card gs-reveal">
+            <div class="skill-head">
+              <div class="skill-icon-box"><i class="fa-solid fa-terminal"></i></div>
+              <div>
+                <h3 class="skill-title">Languages &amp; Tools</h3>
+                <div class="skill-sub">Foundations &amp; design</div>
+              </div>
+            </div>
+            <div class="chip-list">
+              <span class="chip"><i class="fa-solid fa-c"></i> C++</span>
+              <span class="chip"><i class="fa-solid fa-diagram-project"></i> Erlang</span>
+              <span class="chip"><i class="fa-solid fa-cubes"></i> DSA</span>
+              <span class="chip"><i class="fa-brands fa-git-alt"></i> Git &amp; GitHub</span>
+              <span class="chip"><i class="fa-brands fa-figma"></i> Figma</span>
+              <span class="chip"><i class="fa-solid fa-palette"></i> Canva</span>
+              <span class="chip"><i class="fa-solid fa-shield-halved"></i> Cybersecurity</span>
+            </div>
+          </div>
+
+          <!-- Currently Exploring -->
+          <div class="glass-card skill-card span-full gs-reveal">
+            <div class="skill-head" style="margin-bottom: 1rem;">
+              <div class="skill-icon-box"><i class="fa-solid fa-compass"></i></div>
+              <div>
+                <h3 class="skill-title">Currently Exploring</h3>
+                <div class="skill-sub">Always learning &amp; improving</div>
+              </div>
+            </div>
+            <div class="chip-list">
+              <span class="chip"><i class="fa-brands fa-python"></i> Hands-on Python Projects</span>
+              <span class="chip"><i class="fa-solid fa-brain"></i> Deep Learning &amp; AI/ML</span>
+              <span class="chip"><i class="fa-solid fa-server"></i> Full-Stack Backend</span>
+              <span class="chip"><i class="fa-solid fa-user-secret"></i> Ethical Hacking</span>
+              <span class="chip"><i class="fa-solid fa-trophy"></i> LeetCode &amp; GeeksforGeeks DSA</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. PROJECTS SHOWCASE (3D Tilt Cards + Isotope Filtering) -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-header gs-reveal">
+          <span class="section-kicker"><i class="fa-solid fa-code"></i> 03 &mdash; Selected Work</span>
+          <h2 class="section-title">Featured Projects</h2>
+          <p class="section-desc">9 real repositories from <code>github.com/sonalijha13</code> spanning machine learning, data visualization, AI apps, creative web, and C++.</p>
+        </div>
+
+        <div class="filter-bar gs-reveal" role="group" aria-label="Filter projects by category">
+          <button type="button" class="filter-btn is-checked" data-filter="*">All (9)</button>
+          <button type="button" class="filter-btn" data-filter=".ml">AI &amp; ML</button>
+          <button type="button" class="filter-btn" data-filter=".data">Data Viz</button>
+          <button type="button" class="filter-btn" data-filter=".web">Web &amp; Design</button>
+          <button type="button" class="filter-btn" data-filter=".cpp">C++</button>
+        </div>
+
+        <div class="projects-grid clearfix" id="projects-grid">
+          <!-- 1 -->
+          <div class="project-item ml">
+            <article class="project-card tilt-surface">
+              <div class="project-media">
+                <img src="assets/project_ml.jpg" alt="Titanic Survival Analysis ML project preview" loading="lazy">
+                <span class="project-category-pill">AI &amp; ML</span>
+              </div>
+              <div class="project-body">
+                <h3 class="project-title">Titanic Survival Analysis</h3>
+                <p class="project-desc">End-to-end Kaggle ML classification with feature engineering (<code>Title</code>, <code>IsAlone</code>). Logistic Regression reached 84.36% vs Random Forest 79.33%, served in a Streamlit app.</p>
+                <div class="tech-stack">
+                  <span class="tech-badge">Python</span>
+                  <span class="tech-badge">Scikit-learn</span>
+                  <span class="tech-badge">Streamlit</span>
+                  <span class="tech-badge">Joblib</span>
+                </div>
+                <div class="project-actions">
+                  <a href="https://github.com/sonalijha13/Titanic-Survival-Analysis#readme" target="_blank" rel="noopener noreferrer" class="proj-btn primary"><i class="fa-solid fa-arrow-up-right-from-square"></i> Details</a>
+                  <a href="https://github.com/sonalijha13/Titanic-Survival-Analysis" target="_blank" rel="noopener noreferrer" class="proj-btn secondary"><i class="fa-brands fa-github"></i> GitHub</a>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- 2 -->
+          <div class="project-item ml">
+            <article class="project-card tilt-surface">
+              <div class="project-media">
+                <img src="assets/project_ml.jpg" alt="Student Performance Prediction project preview" loading="lazy">
+                <span class="project-category-pill">AI &amp; ML</span>
+              </div>
+              <div class="project-body">
+                <h3 class="project-title">Student Performance Prediction</h3>
+                <p class="project-desc">Predicts final math grades using Multiple Linear Regression, EDA, and correlation analysis comparing models with and without prior exam scores.</p>
+                <div class="tech-stack">
+                  <span class="tech-badge">Python</span>
+                  <span class="tech-badge">Pandas</span>
+                  <span class="tech-badge">Scikit-learn</span>
+                  <span class="tech-badge">Jupyter</span>
+                </div>
+                <div class="project-actions">
+                  <a href="https://github.com/sonalijha13/Student-Performance-Prediction#readme" target="_blank" rel="noopener noreferrer" class="proj-btn primary"><i class="fa-solid fa-arrow-up-right-from-square"></i> Details</a>
+                  <a href="https://github.com/sonalijha13/Student-Performance-Prediction" target="_blank" rel="noopener noreferrer" class="proj-btn secondary"><i class="fa-brands fa-github"></i> GitHub</a>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- 3 -->
+          <div class="project-item ml web">
+            <article class="project-card tilt-surface">
+              <div class="project-media">
+                <img src="assets/project_web.jpg" alt="Study Buddy AI Streamlit app preview" loading="lazy">
+                <span class="project-category-pill">AI Web App</span>
+              </div>
+              <div class="project-body">
+                <h3 class="project-title">Study Buddy AI</h3>
+                <p class="project-desc">Interactive Python Streamlit study-chat application featuring file upload support, OpenAI SDK integration, and dotenv configuration.</p>
+                <div class="tech-stack">
+                  <span class="tech-badge">Python</span>
+                  <span class="tech-badge">Streamlit</span>
+                  <span class="tech-badge">OpenAI</span>
+                </div>
+                <div class="project-actions">
+                  <a href="https://github.com/sonalijha13/studdy-buddyy-" target="_blank" rel="noopener noreferrer" class="proj-btn primary"><i class="fa-solid fa-arrow-up-right-from-square"></i> Explore</a>
+                  <a href="https://github.com/sonalijha13/studdy-buddyy-" target="_blank" rel="noopener noreferrer" class="proj-btn secondary"><i class="fa-brands fa-github"></i> GitHub</a>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- 4 -->
+          <div class="project-item data">
+            <article class="project-card tilt-surface">
+              <div class="project-media">
+                <img src="assets/project_web.jpg" alt="COVID-19 Global EDA preview" loading="lazy">
+                <span class="project-category-pill">Data Viz</span>
+              </div>
+              <div class="project-body">
+                <h3 class="project-title">COVID-19 Global EDA</h3>
+                <p class="project-desc">Exploratory analysis of global COVID-19 data (Jan&ndash;Jul 2020), tracking global trends, top 5 affected countries, and case-to-death ratios.</p>
+                <div class="tech-stack">
+                  <span class="tech-badge">Pandas</span>
+                  <span class="tech-badge">NumPy</span>
+                  <span class="tech-badge">Seaborn</span>
+                  <span class="tech-badge">Matplotlib</span>
+                </div>
+                <div class="project-actions">
+                  <a href="https://github.com/sonalijha13/COVID-19-Exploratory-Data-Analysis#readme" target="_blank" rel="noopener noreferrer" class="proj-btn primary"><i class="fa-solid fa-arrow-up-right-from-square"></i> Details</a>
+                  <a href="https://github.com/sonalijha13/COVID-19-Exploratory-Data-Analysis" target="_blank" rel="noopener noreferrer" class="proj-btn secondary"><i class="fa-brands fa-github"></i> GitHub</a>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- 5 -->
+          <div class="project-item data">
+            <article class="project-card tilt-surface">
+              <div class="project-media">
+                <img src="assets/project_design.jpg" alt="Student Marks Analysis dashboard preview" loading="lazy">
+                <span class="project-category-pill">Data Viz</span>
+              </div>
+              <div class="project-body">
+                <h3 class="project-title">Student Marks Analysis</h3>
+                <p class="project-desc">Statistical analysis of 1,000 Kaggle exam records across subject, gender, parental education, and test prep course with a visual dashboard.</p>
+                <div class="tech-stack">
+                  <span class="tech-badge">Python</span>
+                  <span class="tech-badge">Pandas</span>
+                  <span class="tech-badge">Matplotlib</span>
+                </div>
+                <div class="project-actions">
+                  <a href="https://github.com/sonalijha13/Student-Marks-Analysis#readme" target="_blank" rel="noopener noreferrer" class="proj-btn primary"><i class="fa-solid fa-arrow-up-right-from-square"></i> Details</a>
+                  <a href="https://github.com/sonalijha13/Student-Marks-Analysis" target="_blank" rel="noopener noreferrer" class="proj-btn secondary"><i class="fa-brands fa-github"></i> GitHub</a>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- 6 -->
+          <div class="project-item web">
+            <article class="project-card tilt-surface">
+              <div class="project-media">
+                <img src="assets/project_design.jpg" alt="sonalijha13 GitHub profile branding preview" loading="lazy">
+                <span class="project-category-pill">Web &amp; Design</span>
+              </div>
+              <div class="project-body">
+                <h3 class="project-title">GitHub Profile Identity</h3>
+                <p class="project-desc">Custom README showcase featuring animated typing SVGs, technology stack badges, streak stats, and cohesive visual storytelling.</p>
+                <div class="tech-stack">
+                  <span class="tech-badge">Markdown</span>
+                  <span class="tech-badge">SVG</span>
+                  <span class="tech-badge">Branding</span>
+                </div>
+                <div class="project-actions">
+                  <a href="https://github.com/sonalijha13" target="_blank" rel="noopener noreferrer" class="proj-btn primary"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live Profile</a>
+                  <a href="https://github.com/sonalijha13/sonalijha13" target="_blank" rel="noopener noreferrer" class="proj-btn secondary"><i class="fa-brands fa-github"></i> GitHub</a>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- 7 -->
+          <div class="project-item cpp">
+            <article class="project-card tilt-surface">
+              <div class="project-media">
+                <img src="assets/project_ml.jpg" alt="Bank Management System C++ preview" loading="lazy">
+                <span class="project-category-pill">C++</span>
+              </div>
+              <div class="project-body">
+                <h3 class="project-title">Bank Management System</h3>
+                <p class="project-desc">Structured C++ console application implementing account operations, menus, and core object-oriented programming principles.</p>
+                <div class="tech-stack">
+                  <span class="tech-badge">C++</span>
+                  <span class="tech-badge">OOP</span>
+                  <span class="tech-badge">CLI</span>
+                </div>
+                <div class="project-actions">
+                  <a href="https://github.com/sonalijha13/Bank-Management-System-" target="_blank" rel="noopener noreferrer" class="proj-btn primary"><i class="fa-solid fa-arrow-up-right-from-square"></i> Explore</a>
+                  <a href="https://github.com/sonalijha13/Bank-Management-System-" target="_blank" rel="noopener noreferrer" class="proj-btn secondary"><i class="fa-brands fa-github"></i> GitHub</a>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- 8 -->
+          <div class="project-item cpp">
+            <article class="project-card tilt-surface">
+              <div class="project-media">
+                <img src="assets/project_web.jpg" alt="Library Management System C++ preview" loading="lazy">
+                <span class="project-category-pill">C++</span>
+              </div>
+              <div class="project-body">
+                <h3 class="project-title">Library Management System</h3>
+                <p class="project-desc">Menu-driven C++ system for cataloging books, lending records, and practicing clean data-handling logic.</p>
+                <div class="tech-stack">
+                  <span class="tech-badge">C++</span>
+                  <span class="tech-badge">Data Logic</span>
+                </div>
+                <div class="project-actions">
+                  <a href="https://github.com/sonalijha13/Library-management-System-" target="_blank" rel="noopener noreferrer" class="proj-btn primary"><i class="fa-solid fa-arrow-up-right-from-square"></i> Explore</a>
+                  <a href="https://github.com/sonalijha13/Library-management-System-" target="_blank" rel="noopener noreferrer" class="proj-btn secondary"><i class="fa-brands fa-github"></i> GitHub</a>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- 9 -->
+          <div class="project-item web">
+            <article class="project-card tilt-surface">
+              <div class="project-media">
+                <img src="assets/project_design.jpg" alt="cascii creative HTML experiment preview" loading="lazy">
+                <span class="project-category-pill">Web &amp; Design</span>
+              </div>
+              <div class="project-body">
+                <h3 class="project-title">cascii</h3>
+                <p class="project-desc">Creative HTML visual &amp; typography experiment exploring retro ASCII aesthetics directly on the web.</p>
+                <div class="tech-stack">
+                  <span class="tech-badge">HTML5</span>
+                  <span class="tech-badge">Creative UI</span>
+                </div>
+                <div class="project-actions">
+                  <a href="https://github.com/sonalijha13/cascii" target="_blank" rel="noopener noreferrer" class="proj-btn primary"><i class="fa-solid fa-arrow-up-right-from-square"></i> Explore</a>
+                  <a href="https://github.com/sonalijha13/cascii" target="_blank" rel="noopener noreferrer" class="proj-btn secondary"><i class="fa-brands fa-github"></i> GitHub</a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. EXPERIENCE & EDUCATION TIMELINE -->
+    <section id="timeline" class="section">
+      <div class="container">
+        <div class="section-header gs-reveal">
+          <span class="section-kicker"><i class="fa-solid fa-timeline"></i> 04 &mdash; Journey</span>
+          <h2 class="section-title">Experience &amp; Education</h2>
+          <p class="section-desc">Key milestones verified from my B.Tech CSE (AI) path and public GitHub activity (2024&ndash;2026).</p>
+        </div>
+
+        <div class="timeline">
+          <div class="timeline-item gs-timeline">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="glass-card timeline-card">
+              <div class="timeline-top">
+                <span class="timeline-date">DEC 2026</span>
+                <span class="timeline-kind">Machine Learning</span>
+              </div>
+              <h3 class="timeline-role">Predictive ML &amp; Streamlit Deployment</h3>
+              <div class="timeline-org">Titanic Survival Analysis &amp; Student Performance Prediction</div>
+              <p class="timeline-text">Built complete supervised learning pipelines in Jupyter Notebook with feature engineering, model evaluation, and web deployment.</p>
+              <ul class="timeline-bullets">
+                <li><i class="fa-solid fa-chevron-right"></i> Engineered Titanic features (<code>Title</code>, <code>IsAlone</code>) — Logistic Regression achieved 84.36% vs Random Forest 79.33%.</li>
+                <li><i class="fa-solid fa-chevron-right"></i> Shipped an interactive Streamlit prediction interface (<code>app.py</code>) backed by Joblib.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="timeline-item gs-timeline">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="glass-card timeline-card">
+              <div class="timeline-top">
+                <span class="timeline-date">NOV 2026</span>
+                <span class="timeline-kind">Data Science</span>
+              </div>
+              <h3 class="timeline-role">Exploratory Data Analysis &amp; Dashboards</h3>
+              <div class="timeline-org">COVID-19 EDA &bull; Student Marks Analysis &bull; Pizza Sales</div>
+              <p class="timeline-text">Transformed raw Kaggle CSV datasets into cleaned outputs, statistical insights, and visual dashboards using Pandas, Matplotlib, and Seaborn.</p>
+              <ul class="timeline-bullets">
+                <li><i class="fa-solid fa-chevron-right"></i> Analyzed global COVID-19 trends (Jan 22 &ndash; Jul 27, 2020) and 1,000 student exam records.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="timeline-item gs-timeline">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="glass-card timeline-card">
+              <div class="timeline-top">
+                <span class="timeline-date">JUN 2026</span>
+                <span class="timeline-kind">AI Web App</span>
+              </div>
+              <h3 class="timeline-role">Study Buddy AI Prototype</h3>
+              <div class="timeline-org">studdy-buddyy- &bull; Python &amp; Streamlit</div>
+              <p class="timeline-text">Designed a conversational AI study companion in Streamlit with file upload support powered by OpenAI and python-dotenv.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item gs-timeline">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="glass-card timeline-card">
+              <div class="timeline-top">
+                <span class="timeline-date">2024 &ndash; PRESENT</span>
+                <span class="timeline-kind">Education &amp; Foundations</span>
+              </div>
+              <h3 class="timeline-role">B.Tech CSE (Artificial Intelligence)</h3>
+              <div class="timeline-org">C++ Systems &bull; Web Foundations &bull; DSA Practice</div>
+              <p class="timeline-text">Pursuing undergraduate Computer Science (AI) while building <code>Bank-Management-System-</code>, <code>Library-management-System-</code>, <code>cascii</code>, and practicing DSA on LeetCode &amp; GeeksforGeeks.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STUDIES, PROFILES & RESUME -->
+    <section id="studies" class="section">
+      <div class="container">
+        <div class="section-header gs-reveal">
+          <span class="section-kicker"><i class="fa-solid fa-book-open"></i> 05 &mdash; Deep Dives</span>
+          <h2 class="section-title">Featured Studies &amp; Profiles</h2>
+        </div>
+
+        <div class="studies-grid">
+          <article class="glass-card study-card gs-reveal">
+            <div>
+              <div class="study-venue">Jupyter Notebook &bull; Dec 2026</div>
+              <h3 class="study-title">Titanic Survival Classification &amp; Feature Importance</h3>
+              <p class="study-desc">Full workflow covering data cleaning, EDA, engineered family &amp; title features, permutation importance, Logistic Regression (84.36%) vs Random Forest (79.33%), and Streamlit deployment.</p>
+            </div>
+            <div class="study-footer">
+              <div class="tech-stack">
+                <span class="tech-badge">Scikit-learn</span>
+                <span class="tech-badge">Streamlit</span>
+                <span class="tech-badge">Joblib</span>
+              </div>
+              <a href="https://github.com/sonalijha13/Titanic-Survival-Analysis" target="_blank" rel="noopener noreferrer" class="btn btn-ghost" style="padding: 0.5rem 1rem; font-size: 0.84rem;">
+                <i class="fa-brands fa-github"></i> View Repo
+              </a>
+            </div>
+          </article>
+
+          <article class="glass-card study-card gs-reveal">
+            <div>
+              <div class="study-venue">Kaggle Notebook &bull; Nov 2026</div>
+              <h3 class="study-title">Global COVID-19 Exploratory Data Analysis</h3>
+              <p class="study-desc">Visual exploration of <code>full_grouped.csv</code> spanning global trajectory curves (Jan&ndash;Jul 2020), the top 5 countries by confirmed cases, and case-to-death comparisons.</p>
+            </div>
+            <div class="study-footer">
+              <div class="tech-stack">
+                <span class="tech-badge">Pandas</span>
+                <span class="tech-badge">Seaborn</span>
+                <span class="tech-badge">EDA</span>
+              </div>
+              <a href="https://github.com/sonalijha13/COVID-19-Exploratory-Data-Analysis" target="_blank" rel="noopener noreferrer" class="btn btn-ghost" style="padding: 0.5rem 1rem; font-size: 0.84rem;">
+                <i class="fa-brands fa-github"></i> View Repo
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <div class="profiles-row" style="margin-bottom: 2rem;">
+          <a href="https://www.leetcode.com/sonalijha_13" target="_blank" rel="noopener noreferrer" class="glass-card profile-mini-card gs-reveal">
+            <span class="profile-mini-icon"><i class="fa-solid fa-code"></i></span>
+            <div>
+              <h3>LeetCode</h3>
+              <p>@sonalijha_13 &bull; DSA Practice</p>
+            </div>
+          </a>
+          <a href="https://auth.geeksforgeeks.org/user/sonali2mlqs" target="_blank" rel="noopener noreferrer" class="glass-card profile-mini-card gs-reveal">
+            <span class="profile-mini-icon"><i class="fa-solid fa-laptop-code"></i></span>
+            <div>
+              <h3>GeeksforGeeks</h3>
+              <p>CS Core &amp; Problem Solving</p>
+            </div>
+          </a>
+          <a href="https://github.com/sonalijha13" target="_blank" rel="noopener noreferrer" class="glass-card profile-mini-card gs-reveal">
+            <span class="profile-mini-icon"><i class="fa-brands fa-github"></i></span>
+            <div>
+              <h3>GitHub</h3>
+              <p>13 Public Repos &bull; 29 Contribs</p>
+            </div>
+          </a>
+        </div>
+
+        <!-- Resume Banner with dev_pulse.gif -->
+        <div class="glass-card resume-card gs-reveal">
+          <div>
+            <h2>Get My Full Resume</h2>
+            <p>Download a clean PDF resume featuring my B.Tech CSE (AI) focus, GitHub projects, technical stack, and coding profiles.</p>
+          </div>
+          <div class="resume-gif">
+            <img src="assets/dev_pulse.gif" alt="Animated neon spectrum wave visualization" loading="lazy">
+          </div>
+          <a href="assets/resume.pdf" download="Sonali_Kumari_Resume.pdf" class="btn btn-primary">
+            <i class="fa-solid fa-file-pdf"></i> Download PDF
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. CONTACT SECTION -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="section-header gs-reveal">
+          <span class="section-kicker"><i class="fa-solid fa-paper-plane"></i> 06 &mdash; Let's Connect</span>
+          <h2 class="section-title">Build Something Memorable.</h2>
+          <p class="section-desc">Open to collaborations, internships, and exciting AI/web project discussions.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="glass-card contact-card gs-reveal">
+            <div class="contact-list">
+              <div class="contact-row">
+                <span class="contact-ico"><i class="fa-solid fa-envelope"></i></span>
+                <div>
+                  <h3>Email</h3>
+                  <p><a href="mailto:sonali2006jha@gmail.com">sonali2006jha@gmail.com</a></p>
+                  <button type="button" class="copy-btn" data-email="sonali2006jha@gmail.com">
+                    <i class="fa-solid fa-copy"></i> Copy Email
+                  </button>
+                </div>
+              </div>
+
+              <div class="contact-row">
+                <span class="contact-ico"><i class="fa-brands fa-github"></i></span>
+                <div>
+                  <h3>GitHub</h3>
+                  <a href="https://github.com/sonalijha13" target="_blank" rel="noopener noreferrer">github.com/sonalijha13</a>
+                </div>
+              </div>
+
+              <div class="contact-row">
+                <span class="contact-ico"><i class="fa-brands fa-linkedin-in"></i></span>
+                <div>
+                  <h3>LinkedIn</h3>
+                  <a href="https://www.linkedin.com/in/sonali-kumari-4801b22b8/" target="_blank" rel="noopener noreferrer">linkedin.com/in/sonali-kumari-4801b22b8</a>
+                </div>
+              </div>
+
+              <div class="contact-row">
+                <span class="contact-ico"><i class="fa-solid fa-code"></i></span>
+                <div>
+                  <h3>Coding Profiles</h3>
+                  <p>
+                    <a href="https://www.leetcode.com/sonalijha_13" target="_blank" rel="noopener noreferrer">LeetCode</a>
+                    &nbsp;&bull;&nbsp;
+                    <a href="https://auth.geeksforgeeks.org/user/sonali2mlqs" target="_blank" rel="noopener noreferrer">GeeksforGeeks</a>
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-card contact-card gs-reveal">
+            <form id="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+              <div class="form-field">
+                <label for="name">Your Name</label>
+                <input id="name" name="name" type="text" class="form-control" placeholder="Enter your name" required>
+              </div>
+              <div class="form-field">
+                <label for="email">Your Email</label>
+                <input id="email" name="email" type="email" class="form-control" placeholder="you@example.com" required>
+              </div>
+              <div class="form-field">
+                <label for="message">Message</label>
+                <textarea id="message" name="message" class="form-control" placeholder="Tell me about your idea, internship, or collaboration..." required></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary" style="width: 100%;">
+                <i class="fa-solid fa-paper-plane"></i> Send Message
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div>&copy; 2026 Sonali Kumari (@sonalijha13). Crafted with Three.js, GSAP, Lenis &amp; Vanilla Web Tech.</div>
+      <div class="footer-hint">Pro tip: Type <code>help</code> anywhere on the page to open the retro terminal.</div>
+    </div>
+  </footer>
+
+  <!-- Hidden Retro Terminal Easter Egg -->
+  <div id="terminal-overlay" role="dialog" aria-modal="true" aria-label="Interactive retro terminal">
+    <div class="terminal-header">
+      <span><i class="fa-solid fa-terminal"></i> SONALI_SHELL v2.0 &mdash; @sonalijha13</span>
+      <button type="button" class="terminal-close">[ESC / CLOSE]</button>
+    </div>
+    <div class="terminal-body"></div>
+    <div class="terminal-input-row">
+      <span class="terminal-prompt">sonali@3d-portfolio:~$</span>
+      <input type="text" class="terminal-input" placeholder="Type a command (try: help)..." autocomplete="off">
+    </div>
+  </div>
+
+  <!-- Libraries (Zero-build CDN stack) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js" defer></script>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.isotope/3.0.6/isotope.pkgd.min.js" defer></script>
+
+  <!-- Main Interactive & 3D Engine -->
+  <script src="js/script.js" defer></script>
+</body>
+</html>
